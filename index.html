@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeeplySky Music Academy - Master Solfage, Piano, Guitar, Violine, Trumpet, and Drums. Online and Physical physical campus at Kayonza.">
+  <title>DeeplySky Music Academy | Harmonizing Technology & Music</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Interactive Canvas (AI Mode Theme) -->
+  <div id="bg-canvas-container">
+    <canvas id="bg-canvas"></canvas>
+  </div>
+
+  <!-- Header Navigation -->
+  <header id="header">
+    <div class="nav-container">
+      <div class="logo" onclick="app.navigate('home')">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--sky-blue); filter: drop-shadow(var(--glow-sky))"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        DEEPLYSKY <span>ACADEMY</span>
+      </div>
+      
+      <!-- Responsive Menu Toggle -->
+      <button class="menu-toggle" id="mobile-menu-btn" onclick="app.toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu-links">
+        <li><a class="nav-link active" onclick="app.navigate('home')" data-en="Home" data-rw="Ahabanza">Home</a></li>
+        <li><a class="nav-link" onclick="app.scrollToSection('about-scroll')" data-en="About Us" data-rw="Abo Turibo">About Us</a></li>
+        <li><a class="nav-link" onclick="app.scrollToSection('courses-scroll')" data-en="Courses" data-rw="Amasomo">Courses</a></li>
+        <li><a class="nav-link" onclick="app.openModal('apply-modal')" data-en="Apply" data-rw="Saba Kwinjira">Apply</a></li>
+        <li><a class="nav-link" onclick="app.openModal('register-modal')" data-en="Register" data-rw="Iyandikishe">Register</a></li>
+        <li><a class="nav-link" onclick="app.openModal('login-modal')" data-en="Student Portal" data-rw="Injira Umunyeshuri">Student Portal</a></li>
+        <li><a class="nav-link" onclick="app.openModal('admin-login-modal')" data-en="Admin" data-rw="Ubuyobozi">Admin</a></li>
+        <li class="mobile-only-btns" style="display: none; width: 100%; flex-direction: column; gap: 0.75rem; margin-top: 1rem; border-top: 1px solid var(--border-glass); padding-top: 1rem;">
+          <!-- Mobile theme + language toggles -->
+          <div style="display:flex; gap:0.5rem; justify-content:center;">
+            <button data-role="theme-toggle" class="nav-icon-btn" onclick="app.toggleTheme()" title="Toggle Theme" aria-label="Toggle dark/light theme">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button data-role="lang-toggle" class="nav-icon-btn lang-btn" onclick="app.toggleLanguage()" title="Switch Language" aria-label="Toggle language">RW 🇷🇼</button>
+          </div>
+          <button class="nav-btn secondary" style="width: 100%;" onclick="app.openModal('login-modal')" data-en="Login" data-rw="Injira">Login</button>
+          <button class="nav-btn" style="width: 100%;" onclick="app.openModal('apply-modal')" data-en="Apply Now" data-rw="Saba Kwinjira">Apply Now</button>
+        </li>
+      </ul>
+      <div class="desktop-only-btns" style="display: flex; gap: 0.75rem; align-items: center;">
+        <!-- Theme toggle -->
+        <button data-role="theme-toggle" class="nav-icon-btn" onclick="app.toggleTheme()" title="Switch to Light Mode" aria-label="Toggle dark/light theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <!-- Language toggle -->
+        <button data-role="lang-toggle" class="nav-icon-btn lang-btn" onclick="app.toggleLanguage()" title="Hindura Ururimi → Kinyarwanda" aria-label="Toggle language">RW 🇷🇼</button>
+        <button class="nav-btn secondary" onclick="app.openModal('login-modal')" data-en="Login" data-rw="Injira">Login</button>
+        <button class="nav-btn" onclick="app.openModal('apply-modal')" data-en="Apply Now" data-rw="Saba Kwinjira">Apply Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==============================================
+       MAIN LANDING VIEW
+       ============================================== -->
+  <main id="main-view">
+    <!-- Hello Section (Hero Banner) -->
+    <section id="hero">
+      <div class="hero-text">
+        <h1 class="text-gradient-sky">DEEPLYSKY<br><span class="text-gradient-gold" data-en="MUSIC ACADEMY" data-rw="AKADEMI Y'UMUZIKI">MUSIC ACADEMY</span></h1>
+        <p data-en="Embark on an extraordinary musical journey. Whether you are learning physical classes in Kayonza or choosing our futuristic online training, unlock professional mastery in piano, violin, guitar, and drums in a sleek AI-powered learning environment." data-rw="Tangira urugendo rutangaje rw'umuziki. Haba kwigira mu ishuri ryacu i Kayonza cyangwa guhitamo kwigira online ukoresheje dashboard igezweho, master Piano, Violin, Guitar, n'Ingoma mu buryo bworoshye cyane.">Embark on an extraordinary musical journey. Whether you are learning physical classes in Kayonza or choosing our futuristic online training, unlock professional mastery in piano, violin, guitar, and drums in a sleek AI-powered learning environment.</p>
+        <div class="hero-actions">
+          <button class="nav-btn" onclick="app.openModal('apply-modal')" style="padding: 0.9rem 2rem; font-size: 1rem;" data-en="Start Application" data-rw="Tangira Gusaba">Start Application</button>
+          <button class="nav-btn secondary" onclick="app.scrollToSection('courses-scroll')" style="padding: 0.9rem 2rem; font-size: 1rem;" data-en="Explore Courses" data-rw="Shaka Amasomo">Explore Courses</button>
+        </div>
+      </div>
+      
+      <!-- Video / Interactive Moving Elements Showcase -->
+      <div class="hero-video-card">
+        <div class="video-container" style="position: relative; width: 100%; height: 100%; overflow: hidden;">
+          <!-- High-quality grand piano playing loop video -->
+          <iframe src="https://player.vimeo.com/video/375685817?autoplay=1&loop=1&muted=1&background=1" 
+                  style="position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; min-width: 100%; min-height: 100%; transform: translate(-50%, -50%); pointer-events: none; border: none;"
+                  frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          
+          <!-- Custom neon animation overlays -->
+          <div class="video-placeholder-fallback" style="background: transparent; justify-content: flex-end; align-items: flex-start; z-index: 2; padding: 2rem;">
+            <div class="interactive-music-visual-bars" style="margin-bottom: 1rem;">
+              <span class="music-bar" style="height: 40px;"></span>
+              <span class="music-bar" style="height: 60px;"></span>
+              <span class="music-bar" style="height: 35px;"></span>
+              <span class="music-bar" style="height: 70px;"></span>
+              <span class="music-bar" style="height: 50px;"></span>
+              <span class="music-bar" style="height: 80px;"></span>
+              <span class="music-bar" style="height: 45px;"></span>
+            </div>
+            <div style="z-index: 5; background: rgba(6, 9, 19, 0.45); backdrop-filter: blur(8px); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-glass); width: 100%;">
+              <h4 style="text-transform: uppercase; letter-spacing: 2px; color: var(--sky-blue); font-size: 0.85rem; margin-bottom: 0.25rem;" data-en="Virtual Campus Stream" data-rw="Ahabera Amasomo">Virtual Campus Stream</h4>
+              <p class="video-fallback-desc" style="font-size: 1.1rem; color: #fff;" data-en="Harmony in Motion" data-rw="Umuziki mu Gikorwa">Harmony in Motion</p>
+              <p style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.25rem;" data-en="Live preview showcasing physical performance excellence at Mukarange campus." data-rw="Incamake y'ibikorwa by'ishuri n'imyitozo ku kibuga cyacu cy'ishuri i Mukarange.">Live preview showcasing physical performance excellence at Mukarange campus.</p>
+            </div>
+            <div class="video-overlay-gradient"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body Section: About Us (Kinyarwanda) -->
+    <section id="about-scroll" class="about-section" style="border-top: 1px solid var(--border-glass)">
+      <h2 class="section-title" data-en="About Us" data-rw="Abo Turibo">Abo Turibo</h2>
+      <div id="about">
+        <div class="about-features">
+          <div class="feature-card glass-panel">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12h14"/></svg>
+            </div>
+            <div>
+              <h3 data-en="Diverse Instruments" data-rw="Ibikoresho Bitandukanye">Ibikoresho Bitandukanye</h3>
+              <p data-en="We teach various musical instruments including Piano, Guitar, Violin, Trumpet, Drums, and foundational Solfège sight-singing." data-rw="Twigisha gucuranga ibikoresho bitandukanye by’umuziki harimo Piano, Guitar, Violine, Tolomplet, Drooms, ndetse na Solfage ikubiyemo ubumenyi bw'ibanze.">Twigisha gucuranga ibikoresho bitandukanye by’umuziki harimo Piano, Guitar, Violine, Tolomplet, Drooms, ndetse na Solfage ikubiyemo ubumenyi bw'ibanze.</p>
+            </div>
+          </div>
+          <div class="feature-card glass-panel">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <h3 data-en="Our Location" data-rw="Aho Dukorera">Aho Dukorera</h3>
+              <p data-en="We operate in the Eastern Province, Kayonza District, Mukarange Sector. Your musical journey awaits you here." data-rw="Dukorera mu Ntara y’Uburasirazuba, mu Karere ka Kayonza, mu Murenge wa Mukarange. Urugendo rwawe rw'umuziki rugutegereje aha heza.">Dukorera mu Ntara y’Uburasirazuba, mu Karere ka Kayonza, mu Murenge wa Mukarange. Urugendo rwawe rw'umuziki rugutegereje aha heza.</p>
+            </div>
+          </div>
+          <div class="feature-card glass-panel">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div>
+              <h3 data-en="Online Learning" data-rw="Kwigira Online">Kwigira Online</h3>
+              <p data-en="We offer remote learning for those who cannot attend in person due to work or distance, through our intelligent virtual campus dashboard." data-rw="Tukanigishiriza online kubatabashije kugera ku ishuri bitewe n'akazi cyangwa intera, binyuze kuri dashboard yacu y'ikoranabuhanga.">Tukanigishiriza online kubatabashije kugera ku ishuri bitewe n'akazi cyangwa intera, binyuze kuri dashboard yacu y'ikoranabuhanga.</p>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;">
+          <h3 class="text-gradient-gold" style="font-size: 2.25rem; font-family: var(--font-serif); line-height: 1.3;" data-en='"Music is the force that unites hearts and minds..."' data-rw='"Umuziki ni imbaraga zihuza imitima n&apos;ubwenge..."'>"Umuziki ni imbaraga zihuza imitima n'ubwenge..."</h3>
+          <p style="color: var(--text-secondary); font-size: 1.05rem;" data-en="Since the founding of DeeplySky Music Academy, our vision has been to nurture musical talent in Rwanda using modern curriculums, expert teachers, and outstanding technology that helps us reach everyone wherever they are." data-rw="Kuva hashingwa DeeplySky Music Academy, icyerekezo cyacu cyabaye icyo gushyigikira impano z'umuziki mu Rwanda dukoresheje integanyanyigisho zigezweho, abarimu b'inzobere, n'ikoranabuhanga ry'indashyikirwa ridufasha kugera kuri bose aho bari.">Kuva hashingwa DeeplySky Music Academy, icyerekezo cyacu cyabaye icyo gushyigikira impano z'umuziki mu Rwanda dukoresheje integanyanyigisho zigezweho, abarimu b'inzobere, n'ikoranabuhanga ry'indashyikirwa ridufasha kugera kuri bose aho bari.</p>
+          <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <div style="border-left: 3px solid var(--sky-blue); padding-left: 1rem;">
+              <span style="font-size: 1.75rem; font-weight: 800; color: #fff;">100%</span>
+              <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;" data-en="Ability & Skills" data-rw="Ubushobozi & Ubumenyi">Ubushobozi & Ubumenyi</p>
+            </div>
+            <div style="border-left: 3px solid var(--red-gold); padding-left: 1rem;">
+              <span style="font-size: 1.75rem; font-weight: 800; color: #fff;">Kayonza</span>
+              <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;" data-en="East, Rwanda" data-rw="Uburasirazuba, Rwanda">Uburasirazuba, Rwanda</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body Section: Announcements Grid & Announcements & Support Contact -->
+    <section id="courses-scroll" style="border-top: 1px solid var(--border-glass)">
+      <h2 class="section-title" data-en="Our Courses" data-rw="Amasomo Dutanga">Amasomo Dutanga</h2>
+      <div class="courses-grid" id="homepage-courses-grid">
+        <!-- Dynimically injected via app.js -->
+      </div>
+
+      <div class="announcement-container" style="margin-top: 6rem;">
+        <div>
+          <h3 style="font-size: 1.75rem; margin-bottom: 2rem;" class="text-gradient-sky" data-en="Announcements & News" data-rw="Amatangazo & Amakuru">Amatangazo & Amakuru</h3>
+          <div class="announcements-list" id="homepage-announcements-list">
+            <!-- Dynamically injected via app.js -->
+          </div>
+        </div>
+        <div class="glass-panel" style="padding: 2.5rem; height: fit-content;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem;" class="text-gradient-gold">Tuvugishe</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Ufite ikibazo cyangwa inyunganizi? Twandikire ubutumwa hano, abashinzwe kwakira abantu bagufashe vuba.</p>
+          <form id="contact-form" onsubmit="app.submitSupport(event)">
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="contact-name">Amazina Yombi</label>
+              <input type="text" id="contact-name" placeholder="Amazina yanyu" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" placeholder="Email yanyu" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label for="contact-message">Ubutumwa</label>
+              <textarea id="contact-message" rows="4" placeholder="Ubutumwa bwanyu..." required></textarea>
+            </div>
+            <button type="submit" class="nav-btn" style="width: 100%;">Ohereza Ubutumwa</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================================
+       STUDENT INTERACTIVE PORTAL (DASHBOARD)
+       ============================================== -->
+  <main id="student-portal-view" style="display: none; padding-top: 7rem; max-width: 1350px; margin: 0 auto;">
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+      <div class="dashboard-sidebar glass-panel">
+        <div class="sidebar-profile">
+          <img id="stu-profile-pic" src="" alt="Student Profile">
+          <h4 id="stu-profile-name">Student Name</h4>
+          <p id="stu-profile-email">student@email.com</p>
+          <p id="stu-profile-id" style="color: var(--sky-blue); font-weight: 700; margin-top: 0.25rem;">STU-0000</p>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" onclick="app.switchDashboardTab('student', 'overview', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            Overview
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('student', 'classes', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5L4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"></path></svg>
+            Virtual Classroom
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('student', 'payments', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Tuition Payments
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('student', 'announcements', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            Announcements <span class="badge-dot" id="stu-ann-badge" style="display: none; width: 8px; height: 8px; background: var(--red-gold); border-radius: 50%; margin-left: auto; box-shadow: var(--glow-gold);"></span>
+          </li>
+          <li class="sidebar-item" style="color: var(--red-crimson); margin-top: auto;" onclick="app.logout()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            Sign Out
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Panel -->
+      <div class="dashboard-main glass-panel">
+        <!-- Overview Tab -->
+        <div id="student-sec-overview" class="dashboard-section active">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Student Dashboard Overview</h2>
+          <div class="dashboard-grid">
+            <div class="dashboard-card glass-panel" style="background: rgba(0, 210, 255, 0.03);">
+              <h5>Active Learning Courses</h5>
+              <div class="card-value" id="stu-card-enrolled-count">0</div>
+              <div class="card-desc">Currently active syllabus programs</div>
+            </div>
+            <div class="dashboard-card glass-panel" style="background: rgba(255, 172, 28, 0.03);">
+              <h5>Fees Paid This Cohort</h5>
+              <div class="card-value" id="stu-card-paid">0 FRW</div>
+              <div class="card-desc">Total tuition fees logs cleared</div>
+            </div>
+            <div class="dashboard-card glass-panel" style="background: rgba(16, 185, 129, 0.03);">
+              <h5>Registered Since</h5>
+              <div class="card-value" id="stu-card-joined" style="font-size: 1.5rem; padding-top: 0.6rem;">YYYY-MM-DD</div>
+              <div class="card-desc">Account registration timestamp</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.4rem; margin-bottom: 1.25rem;">Your Enrolled Lesson Faculties</h3>
+          <div class="table-wrapper" style="margin-bottom: 2.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course Name</th>
+                  <th>Melodic Style</th>
+                  <th>Way of Studying</th>
+                  <th>Schedule Type</th>
+                  <th>Enrolled On</th>
+                </tr>
+              </thead>
+              <tbody id="stu-courses-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Classes Learning Tab -->
+        <div id="student-sec-classes" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Your Virtual Music Classroom</h2>
+          <div id="student-classroom-empty" style="text-align: center; padding: 4rem 2rem;">
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">You do not have any active course enrollments yet.</p>
+            <button class="nav-btn" onclick="app.openModal('enrollment-course-modal')">Enroll In a Course & Pay Tuition</button>
+          </div>
+          <div id="student-classroom-content" class="lesson-player-layout" style="display: none;">
+            <div>
+              <div class="video-frame-wrapper" id="classroom-player-wrapper">
+                <!-- Embedded YouTube Player -->
+              </div>
+              
+              <!-- Simulated Practice Audio Track -->
+              <div class="audio-practice-box glass-panel" style="margin-top: 1.5rem; padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem;">
+                <div style="font-size: 2.25rem; filter: drop-shadow(var(--glow-sky)); animation: float 3s ease-in-out infinite;">🎵</div>
+                <div style="flex-grow: 1;">
+                  <h4 style="font-size: 0.95rem; color: #fff; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">Faculty Practice Audio Clip</h4>
+                  <audio id="classroom-audio-player" src="" controls style="width: 100%; margin-top: 0.5rem;"></audio>
+                </div>
+              </div>
+
+              <!-- Syllabus Reference PDF Books -->
+              <div class="books-resource-box glass-panel" style="margin-top: 1.5rem; padding: 1.5rem;">
+                <h4 style="font-size: 1.05rem; color: var(--sky-blue); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">📚 Faculty Reference Library</h4>
+                <div id="classroom-books-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                  <!-- Dynamic uploaded PDF files -->
+                </div>
+              </div>
+
+              <!-- AI Interactive Exam Center -->
+              <div class="exam-portal-box glass-panel" style="margin-top: 1.5rem; padding: 2rem; border-color: var(--border-glow-gold);">
+                <h4 style="font-size: 1.15rem; color: var(--red-gold); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">🧠 AI Smart Exam Center</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Test your knowledge in this course. DeeplySky AI will analyze the syllabus module details and compile a 5-question multiple choice test. Score 80% or higher to earn your diploma.</p>
+                <div id="classroom-exam-status-box">
+                  <button class="nav-btn" onclick="app.generateAIExam()">Generate Exam Paper</button>
+                </div>
+                <div id="classroom-exam-questions-container" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--border-glass); padding-top: 1.5rem;">
+                  <!-- Dynamically populated exam paper -->
+                </div>
+              </div>
+
+              <!-- Course Graduation Certificate -->
+              <div class="certificate-portal-box glass-panel" id="classroom-cert-box" style="margin-top: 1.5rem; padding: 2rem; border-color: rgba(16, 185, 129, 0.4); display: none;">
+                <h4 style="font-size: 1.2rem; color: #10b981; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">🎓 Diploma Certificate Available!</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Congratulations! You passed the qualification exam. You can now load and download your official Music Academy Diploma.</p>
+                <button class="nav-btn" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);" onclick="app.showDiplomaCertificate()">Load Certificate Console</button>
+              </div>
+
+              <h3 id="classroom-lesson-title" style="margin-top: 1.5rem; font-size: 1.5rem; color: #fff;">Lesson Title</h3>
+              <p id="classroom-lesson-desc" style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.6;">Lesson content text and guides from admin.</p>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.5px;">Syllabus Directory</h4>
+              <div class="lesson-list-scroller" id="classroom-lessons-scroller">
+                <!-- Dynamically filled -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="student-sec-payments" class="dashboard-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="font-size: 2rem;" class="text-gradient-sky">Tuition & Fees Log</h2>
+            <button class="nav-btn" onclick="app.openModal('enrollment-course-modal')">Enroll & Pay Tuition</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Course Category</th>
+                  <th>Amount Paid</th>
+                  <th>Payment Method</th>
+                  <th>Transaction Date</th>
+                </tr>
+              </thead>
+              <tbody id="stu-payments-table-body">
+                <!-- Dynamic payments -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Announcements Tab -->
+        <div id="student-sec-announcements" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Academy Broadcasts</h2>
+          <div class="announcements-list" id="stu-announcements-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==============================================
+       ADMIN STRATEGIC PORTAL
+       ============================================== -->
+  <main id="admin-portal-view" style="display: none; padding-top: 7rem; max-width: 1350px; margin: 0 auto;">
+    
+    <!-- Admin Session Banner (timer disabled — persistent session) -->
+    <div class="admin-timer-banner glass-panel" id="admin-security-banner" style="padding: 0.9rem 1.75rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; border-color: var(--border-glow-sky); display: none;">
+    </div>
+
+    <div class="dashboard-container" style="margin-top: 0;">
+      <!-- Admin Sidebar -->
+      <div class="dashboard-sidebar glass-panel">
+        <div class="sidebar-profile">
+          <div style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--red-gold), var(--sky-blue)); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 0.75rem; box-shadow: var(--glow-gold)">🛡️</div>
+          <h4>Academy Admin</h4>
+          <p style="color: var(--red-gold);">Director Console</p>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" onclick="app.switchDashboardTab('admin', 'applications', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Admission Requests <span class="badge-dot" id="admin-apps-badge" style="display: none; width: 8px; height: 8px; background: var(--red-gold); border-radius: 50%; margin-left: auto; box-shadow: var(--glow-gold);"></span>
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('admin', 'learners', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Academy Learners
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('admin', 'announcements', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12h14"/></svg>
+            Publish News
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('admin', 'syllabus', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+            Upload Lessons
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('admin', 'materials', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5L4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"></path></svg>
+            Library & Faculty
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('admin', 'support', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Support Inbox <span class="badge-dot" id="admin-support-badge" style="display: none; width: 8px; height: 8px; background: var(--red-gold); border-radius: 50%; margin-left: auto; box-shadow: var(--glow-gold);"></span>
+          </li>
+          <li class="sidebar-item" onclick="app.switchDashboardTab('admin', 'logs', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            System Activity Log
+          </li>
+          <li class="sidebar-item" style="color: var(--red-crimson); margin-top: auto;" onclick="app.logout()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            Sign Out
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Admin Panel -->
+      <div class="dashboard-main glass-panel">
+        <!-- Applications Portal Tab -->
+        <div id="admin-sec-applications" class="dashboard-section active">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Pending Student Admission Requests</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Application ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Course Applied</th>
+                  <th>Mode of Study</th>
+                  <th>Txn Transaction ID</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-applications-table-body">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Learners Log Tab -->
+        <div id="admin-sec-learners" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Enrolled Academy Learners</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Email Address</th>
+                  <th>Registered Date</th>
+                  <th>Course Count</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="admin-learners-table-body">
+                <!-- Injected dynamic list -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Publish News/Announcements Tab -->
+        <div id="admin-sec-announcements" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Publish New Announcement</h2>
+          <div class="glass-panel" style="padding: 2.5rem; max-width: 700px;">
+            <form id="admin-ann-form" onsubmit="app.submitAnnouncement(event)">
+              <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label for="ann-title">Broadcast Title</label>
+                <input type="text" id="ann-title" placeholder="e.g. Easter Holiday Practice Schedules" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label for="ann-category">Category Badge</label>
+                <select id="ann-category">
+                  <option value="General">General News</option>
+                  <option value="Campus">Physical Campus (Kayonza)</option>
+                  <option value="Online">Virtual Learning</option>
+                  <option value="Event">Schedules & Events</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 2rem;">
+                <label for="ann-content">Broadcast Message Details</label>
+                <textarea id="ann-content" rows="6" placeholder="Write full details about the notice..." required></textarea>
+              </div>
+              <button type="submit" class="nav-btn" style="width: 100%;">Broadcast Announcement</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Upload Lessons Tab -->
+        <div id="admin-sec-syllabus" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Upload Virtual Classroom Lesson</h2>
+          <div class="glass-panel" style="padding: 2.5rem; max-width: 700px;">
+            <form id="admin-lesson-form" onsubmit="app.submitLesson(event)">
+              <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label for="lesson-course">Select Course Faculty</label>
+                <select id="lesson-course" required>
+                  <option value="solfage">Solfage</option>
+                  <option value="piano">Piano</option>
+                  <option value="guitar">Guitar</option>
+                  <option value="violine">Violine</option>
+                  <option value="tolomplet">Tolomplet (Trumpet)</option>
+                  <option value="drooms">Drooms (Drums)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label for="lesson-title">Lesson Module Title</label>
+                <input type="text" id="lesson-title" placeholder="e.g. Master the G Major Scale" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label for="lesson-video">YouTube Embed Video URL</label>
+                <input type="text" id="lesson-video" placeholder="e.g. https://www.youtube.com/embed/g2J03H2J0rM" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 2rem;">
+                <label for="lesson-desc">Lesson Notes & Text Guides</label>
+                <textarea id="lesson-desc" rows="5" placeholder="Provide practice guidelines and sheet music instructions..." required></textarea>
+              </div>
+              <button type="submit" class="nav-btn" style="width: 100%;">Upload Lesson Module</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Support Inbox Tab -->
+        <div id="admin-sec-support" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Support Queries & Messages</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Query ID</th>
+                  <th>Sender</th>
+                  <th>Email</th>
+                  <th>Received Date</th>
+                  <th>Status</th>
+                  <th>Inspect Ubutumwa</th>
+                </tr>
+              </thead>
+              <tbody id="admin-support-table-body">
+                <!-- Dynamically populated contact rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Materials Uploader (Books & Faculties) Tab -->
+        <div id="admin-sec-materials" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Upload Library Books & Create Faculty</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <!-- Column 1: PDF Books -->
+            <div class="glass-panel" style="padding: 2rem;">
+              <h3 style="font-size: 1.4rem; margin-bottom: 1.25rem;" class="text-gradient-gold">Add Reference Library Book</h3>
+              <form id="admin-book-form" onsubmit="app.submitBookUpload(event)">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="book-course">Select Course Faculty</label>
+                  <select id="book-course" required>
+                    <!-- Injected dynamically -->
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="book-title">Book Title</label>
+                  <input type="text" id="book-title" placeholder="e.g. Piano Exercises for Beginners" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="book-desc">Description</label>
+                  <textarea id="book-desc" rows="3" placeholder="Brief details about the resource book..." required></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                  <label>Select Book Document (PDF)</label>
+                  <div class="file-upload-wrapper" style="padding: 1.25rem; text-align: center;">
+                    <span id="book-file-label">Click to select PDF file</span>
+                    <input type="file" id="book-file-input" accept="application/pdf" onchange="app.handleBookFileSelect(this)" required>
+                  </div>
+                </div>
+                <button type="submit" class="nav-btn" style="width: 100%;">Upload Book Reference</button>
+              </form>
+            </div>
+            
+            <!-- Column 2: New Faculty -->
+            <div class="glass-panel" style="padding: 2rem;">
+              <h3 style="font-size: 1.4rem; margin-bottom: 1.25rem;" class="text-gradient-sky">Create New Course Faculty</h3>
+              <form id="admin-faculty-form" onsubmit="app.submitFacultyUpload(event)">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="fac-name">Faculty / Instrument Name</label>
+                  <input type="text" id="fac-name" placeholder="e.g. Saxophone" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="fac-price">Tuition Fee (FRW)</label>
+                  <input type="number" id="fac-price" placeholder="e.g. 60000" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="fac-duration">Duration</label>
+                  <input type="text" id="fac-duration" placeholder="e.g. 3 Months" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="fac-desc">Description</label>
+                  <textarea id="fac-desc" rows="3" placeholder="Syllabus coverage description..." required></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                  <label for="fac-image">Course Image URL</label>
+                  <input type="text" id="fac-image" placeholder="https://images.unsplash.com/photo-..." required>
+                </div>
+                <button type="submit" class="nav-btn" style="width: 100%; background: linear-gradient(135deg, var(--red-gold) 0%, #D4AF37 100%);">Create Course Faculty</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep Activity Log Tab -->
+        <div id="admin-sec-logs" class="dashboard-section">
+          <h2 style="font-size: 2rem; margin-bottom: 2rem;" class="text-gradient-sky">Deep Security & System Activity Logs</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Actor</th>
+                  <th>Action</th>
+                  <th>Detailed Log Entry</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-table-body">
+                <!-- Dynamic logs -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==============================================
+       MODALS MODULATORS
+       ============================================== -->
+
+  <!-- MODAL: APPLICATION WIZARD -->
+  <div id="apply-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'apply-modal')">
+    <div class="modal-content glass-panel">
+      <button class="close-modal-btn" onclick="app.closeModal('apply-modal')">&times;</button>
+      
+      <div class="form-step-indicator">
+        <div class="step-node active" id="node-1">
+          <div class="step-circle">1</div>
+          <div class="step-label">Address</div>
+        </div>
+        <div class="step-node" id="node-2">
+          <div class="step-circle">2</div>
+          <div class="step-label">Documents</div>
+        </div>
+        <div class="step-node" id="node-3">
+          <div class="step-circle">3</div>
+          <div class="step-label">Courses</div>
+        </div>
+        <div class="step-node" id="node-4">
+          <div class="step-circle">4</div>
+          <div class="step-label">Payment</div>
+        </div>
+      </div>
+
+      <form id="admission-application-form">
+        <!-- Part 1: Address Details -->
+        <div class="form-section active" id="sec-step-1">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;" class="text-gradient-sky">Part 1: Personal Address Details</h3>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="app-fullname">Full Name (Amazina Yombi)</label>
+              <input type="text" id="app-fullname" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="app-email">Email Address</label>
+              <input type="email" id="app-email" placeholder="example@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label for="app-phone">Phone Number (Nimero y'Ufone)</label>
+              <input type="text" id="app-phone" placeholder="0790000000" required>
+            </div>
+            <div class="form-group">
+              <label for="app-gender">Gender (Igitsina)</label>
+              <select id="app-gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male (Gabo)</option>
+                <option value="Female">Female (Gore)</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="app-nationalid">National ID (Indangamuntu)</label>
+              <input type="text" id="app-nationalid" placeholder="11995XXXXXXXXXXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="app-province">Province (Intara)</label>
+              <input type="text" id="app-province" placeholder="East" required>
+            </div>
+            <div class="form-group">
+              <label for="app-district">District (Akarere)</label>
+              <input type="text" id="app-district" placeholder="Kayonza" required>
+            </div>
+            <div class="form-group">
+              <label for="app-sector">Sector (Umurenge)</label>
+              <input type="text" id="app-sector" placeholder="Mukarange" required>
+            </div>
+            <div class="form-group">
+              <label for="app-cell">Cell (Akagari)</label>
+              <input type="text" id="app-cell" placeholder="Kayonza Cell" required>
+            </div>
+            <div class="form-group span-2">
+              <label for="app-village">Village (Umudugudu)</label>
+              <input type="text" id="app-village" placeholder="Bwiza" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 2: Option and Candidate Uploads -->
+        <div class="form-section" id="sec-step-2">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;" class="text-gradient-sky">Part 2: Background Options & Documents</h3>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="app-combination">Combination / Course Studied in High School</label>
+              <input type="text" id="app-combination" placeholder="e.g. MPG, MPC, or general studies" required>
+            </div>
+            <div class="form-group span-2">
+              <label for="app-gradyear">Graduation Year (Imyaka y'amashuri)</label>
+              <input type="number" id="app-gradyear" min="1990" max="2026" placeholder="2024" required>
+            </div>
+            <div class="form-group">
+              <label>Profile Picture (Upload Picture)</label>
+              <div class="file-upload-wrapper">
+                <span>Click or drag image</span>
+                <input type="file" id="app-profile-input" accept="image/*" onchange="app.handleFilePreview(this, 'profile-preview-elem')">
+                <img id="profile-preview-elem" class="file-preview" src="#" alt="Profile Preview">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Certificate of Candidate (Upload PDF/Image)</label>
+              <div class="file-upload-wrapper">
+                <span>Click or drag document</span>
+                <input type="file" id="app-cert-input" accept="image/*,application/pdf" onchange="app.handleFilePreview(this, 'cert-preview-elem', 'cert-pdf-label')">
+                <img id="cert-preview-elem" class="file-preview" src="#" alt="Certificate Preview">
+                <span id="cert-pdf-label" style="font-size: 0.85rem; color: var(--sky-blue); font-weight: 600; display: none;">📄 PDF Certificate Loaded</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 3: Course Choices and Study Mode Selection -->
+        <div class="form-section" id="sec-step-3">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;" class="text-gradient-sky">Part 3: Course Selection & Learning Preferences</h3>
+          
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="margin-bottom: 0.5rem; display: block;">1. Select Course Faculty (Guhitamo Igikoresho cyangwa Isomo)</label>
+            <div class="selection-grid" id="step-course-cards">
+              <!-- Dynamically populated via app.js -->
+            </div>
+            <input type="hidden" id="app-course-val" required>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="margin-bottom: 0.5rem; display: block;">2. Select Melodic Style (Guhitamo Injyana y'Umuziki)</label>
+            <div class="selection-grid" id="step-melodic-cards">
+              <div class="selectable-card" onclick="app.selectOption(this, 'app-melodic', 'Classical Music')">
+                <div class="card-title">Classical</div>
+                <div class="card-subtitle">Classic Harmony</div>
+              </div>
+              <div class="selectable-card" onclick="app.selectOption(this, 'app-melodic', 'Modern Music')">
+                <div class="card-title">Modern</div>
+                <div class="card-subtitle">Jazz / Pop / Blues</div>
+              </div>
+              <div class="selectable-card" onclick="app.selectOption(this, 'app-melodic', 'Traditional Music')">
+                <div class="card-title">Traditional</div>
+                <div class="card-subtitle">Culture Rhythms</div>
+              </div>
+            </div>
+            <input type="hidden" id="app-melodic-val" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="app-studying-way">3. Select Way of Studying (Uburyo bwo Kwiga)</label>
+              <select id="app-studying-way" required>
+                <option value="Online">Online / Digital Class</option>
+                <option value="Attend Class">Attend Class / Physical Campus</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="app-schedule">4. Select Schedule Option (Guhitamo Iminsi)</label>
+              <select id="app-schedule" required>
+                <option value="Daily">Daily (Iminsi y'Akazi)</option>
+                <option value="Week-end">Week-end (Mbere na Nyuma y'icyumweru)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 4: Fee Payment Process -->
+        <div class="form-section" id="sec-step-4">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem;" class="text-gradient-sky">Part 4: Admission Application Fee Payment</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">To complete and submit your application, please pay the application fee of <strong>2,500 FRW</strong> via mobile money channels listed below:</p>
+          
+          <div class="payment-details-box">
+            <div class="payment-method-row">
+              <span style="font-weight: 600;">MTN Mobile Money Number:</span>
+              <span style="color: var(--red-gold); font-weight: 700; font-family: monospace;">0790889117</span>
+            </div>
+            <div class="payment-method-row">
+              <span style="font-weight: 600;">MoMo Pay Code (Merchant):</span>
+              <span style="color: var(--sky-blue); font-weight: 700; font-family: monospace;">1620949</span>
+            </div>
+            <div class="payment-method-row">
+              <span style="font-weight: 600;">Application Charge Amount:</span>
+              <span style="font-weight: 700;">2,500 FRW</span>
+            </div>
+          </div>
+
+          <div class="form-group span-2" style="margin-bottom: 1.5rem;">
+            <label for="app-txnid">Enter MoMo / Mobile Money Transaction ID (Indangamashyurwa)</label>
+            <input type="text" id="app-txnid" placeholder="e.g. 2938102931 or Txn ID received in SMS" required>
+            <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.25rem;">Once complete, you will remain in pending approval state until verified by the Director.</p>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="form-navigation">
+          <button type="button" id="apply-back-btn" class="nav-btn secondary" onclick="app.prevFormStep()">Back</button>
+          <button type="button" id="apply-next-btn" class="nav-btn" onclick="app.nextFormStep()">Next</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTER STUDENT ACCOUNT -->
+  <div id="register-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'register-modal')">
+    <div class="modal-content glass-panel" style="max-width: 550px;">
+      <button class="close-modal-btn" onclick="app.closeModal('register-modal')">&times;</button>
+      <h3 style="font-size: 1.75rem; margin-bottom: 1.25rem;" class="text-gradient-sky">Create Student School Account</h3>
+      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;">To create your online workspace, please enter your approved Admission Application ID received during application submission.</p>
+      
+      <form id="student-registration-form" onsubmit="app.submitStudentRegister(event)">
+        <!-- Step 1: ID Verification input -->
+        <div style="display: flex; gap: 0.75rem; align-items: flex-end; margin-bottom: 1.25rem;">
+          <div class="form-group" style="flex-grow: 1;">
+            <label for="reg-appid">Approved Admission Application ID</label>
+            <input type="text" id="reg-appid" placeholder="e.g. APP-123456" required>
+          </div>
+          <button type="button" class="nav-btn" onclick="app.verifyApplicationForRegistration()" style="padding: 0.85rem 1.5rem; height: 50px; flex-shrink: 0;">Verify ID</button>
+        </div>
+
+        <!-- Dynamic Feedback Panel -->
+        <div id="reg-verification-feedback" class="payment-details-box" style="display: none; padding: 1rem; margin-bottom: 1.5rem;"></div>
+
+        <!-- Step 2: Hidden fields unlocked only after verification -->
+        <div id="reg-details-fields" style="display: none; animation: fadeIn 0.4s ease;">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="reg-fullname">Account Display Name</label>
+            <input type="text" id="reg-fullname" style="background: rgba(255,255,255,0.03); color: var(--text-secondary); cursor: not-allowed;" readonly>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="reg-email">Account Email Address</label>
+            <input type="email" id="reg-email" style="background: rgba(255,255,255,0.03); color: var(--text-secondary); cursor: not-allowed;" readonly>
+          </div>
+          <div class="form-group" style="margin-bottom: 2rem;">
+            <label for="reg-password">Choose Account Password</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="password" id="reg-password" placeholder="••••••••" required style="padding-right: 3rem;">
+              <button type="button" class="eye-toggle-btn" onclick="app.togglePassword('reg-password', this)" title="Show / Hide Password" aria-label="Toggle password visibility">
+                <svg class="eye-icon eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-icon eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="nav-btn" style="width: 100%;">Create Account & Enroll</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TUITION ENROLLMENT -->
+  <div id="enrollment-course-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'enrollment-course-modal')">
+    <div class="modal-content glass-panel" style="max-width: 600px;">
+      <button class="close-modal-btn" onclick="app.closeModal('enrollment-course-modal')">&times;</button>
+      <h3 style="font-size: 1.75rem; margin-bottom: 1rem;" class="text-gradient-sky">Select Enrolled Lesson & Clear Tuition</h3>
+      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 2rem;">Choose your faculty, music theory style, schedule options, and complete school fees payment below:</p>
+      
+      <form id="course-enrollment-form" onsubmit="app.submitCourseEnroll(event)">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="enroll-course-select">Select Lesson Faculty (Course & Fees)</label>
+          <select id="enroll-course-select" onchange="app.updateEnrollmentPriceDisplay()" required>
+            <!-- Dynamically populated via app.js -->
+          </select>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1.25rem;">
+          <div class="form-group">
+            <label for="enroll-melodic">Select Melodic</label>
+            <select id="enroll-melodic" required>
+              <option value="Classical Music">Classical Music</option>
+              <option value="Modern Music">Modern Music</option>
+              <option value="Traditional Music">Traditional Music</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="enroll-way">Select Study Mode</label>
+            <select id="enroll-way" required>
+              <option value="Online">Online / Digital Class</option>
+              <option value="Attend Class">Attend Class / Kayonza</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="enroll-schedule">Select Schedule Options</label>
+          <select id="enroll-schedule" required>
+            <option value="Daily">Daily (Daily Weekdays)</option>
+            <option value="Week-end">Week-end (Weekend Sessions)</option>
+          </select>
+        </div>
+
+        <div class="payment-details-box" style="margin-bottom: 1.5rem;">
+          <h4 style="color: var(--red-gold); font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase;">Tuition Checkout Fees</h4>
+          <div class="payment-method-row">
+            <span>Tuition Amount Charged:</span>
+            <span id="enroll-charge-val" style="font-weight: 700;">50,000 FRW</span>
+          </div>
+          <div class="payment-method-row">
+            <span>Mobile Money Phone:</span>
+            <span style="font-weight: 700; color: var(--red-gold);">0790889117</span>
+          </div>
+          <div class="payment-method-row">
+            <span>Merchant Momo Pay:</span>
+            <span style="font-weight: 700; color: var(--sky-blue);">1620949</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label for="enroll-txnid">Mobile Money Tuition Transaction ID</label>
+          <input type="text" id="enroll-txnid" placeholder="Input SMS Txn Transaction ID" required>
+        </div>
+
+        <button type="submit" class="nav-btn" style="width: 100%;">Complete Tuition & Unlock Course</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: STUDENT LOGIN -->
+  <div id="login-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'login-modal')">
+    <div class="modal-content glass-panel" style="max-width: 480px;">
+      <button class="close-modal-btn" onclick="app.closeModal('login-modal')">&times;</button>
+      <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem;" class="text-gradient-sky">Student Workspace Login</h3>
+      
+      <form id="student-login-form" onsubmit="app.submitStudentLogin(event)">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="login-email">Registered Email</label>
+          <input type="email" id="login-email" placeholder="example@gmail.com" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label for="login-password">Workspace Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="login-password" placeholder="••••••••" required style="padding-right: 3rem;">
+            <button type="button" class="eye-toggle-btn" onclick="app.togglePassword('login-password', this)" title="Show / Hide Password" aria-label="Toggle password visibility">
+              <svg class="eye-icon eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-icon eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="nav-btn" style="width: 100%;">Access Student Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN LOGIN -->
+  <div id="admin-login-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'admin-login-modal')">
+    <div class="modal-content glass-panel" style="max-width: 480px;">
+      <button class="close-modal-btn" onclick="app.closeModal('admin-login-modal')">&times;</button>
+      <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem;" class="text-gradient-gold">🛡️ Director Administration Login</h3>
+      
+      <form id="admin-login-form" onsubmit="app.submitAdminLogin(event)">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="admin-email">Admin Login Account</label>
+          <input type="email" id="admin-email" placeholder="deeplyskymusicacademy@gmail.com" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label for="admin-password">Administrative Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="admin-password" placeholder="••••••••" required style="padding-right: 3rem;">
+            <button type="button" class="eye-toggle-btn" onclick="app.togglePassword('admin-password', this)" title="Show / Hide Password" aria-label="Toggle password visibility">
+              <svg class="eye-icon eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-icon eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="nav-btn" style="width: 100%; background: linear-gradient(135deg, var(--red-gold) 0%, #cc8800 100%); box-shadow: var(--glow-gold);">Authenticate Console</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INSPECT APPLICATION DETAIL (ADMIN PANEL VIEW) -->
+  <div id="admin-inspect-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'admin-inspect-modal')">
+    <div class="modal-content glass-panel" style="max-width: 720px;">
+      <button class="close-modal-btn" onclick="app.closeModal('admin-inspect-modal')">&times;</button>
+      <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem;" class="text-gradient-sky">Inspect Admission Details</h3>
+      <div id="inspect-modal-body">
+        <!-- Dynamically injected applicant fields with preview files -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       FOOTER SECTION
+       ============================================== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3 class="text-gradient-sky">DEEPLYSKY <span>ACADEMY</span></h3>
+        <p>A premier music institution offering dynamic and technical training on multiple instruments physically at Kayonza campus and globally online.</p>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+          <a href="https://wa.me/25079088917?text=Hello%20DeeplySky%20Music%20Academy!%20I%20am%20interested%20in%20your%20music%20lessons." target="_blank" class="whatsapp-badge-btn" style="display: flex; align-items: center; gap: 8px; background: #25D366; color: #fff; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 15px rgba(37,211,102,0.3); font-size: 0.85rem; transition: var(--transition-smooth);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.49-3.218c1.601.95 3.12 1.487 4.71 1.488 5.232 0 9.49-4.247 9.493-9.472.002-2.533-.988-4.915-2.785-6.712C16.157 4.29 13.785 3.3 11.26 3.3c-5.236 0-9.493 4.249-9.495 9.472 0 1.693.456 3.344 1.32 4.795l-.995 3.633 3.766-.988zm11.517-5.64c-.26-.13-1.54-.759-1.777-.845-.238-.087-.41-.13-.58.13-.17.26-.66.845-.81.1.017-.15.26-.34.305-.58.13-.238.13-.455.065-.585-.065-.13-.58-1.393-.795-1.912-.21-.505-.44-.43-.58-.44l-.49-.01c-.17 0-.45.065-.685.32-.238.26-.91.888-.91 2.164 0 1.278.93 2.513 1.06 2.686.13.17 1.83 2.793 4.43 3.916.62.268 1.1.428 1.48.548.62.198 1.19.17 1.63.108.5-.07 1.54-.628 1.76-1.235.22-.607.22-1.127.15-1.235-.07-.108-.26-.17-.52-.3z"/></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Kurikira Amasomo</h4>
+        <ul>
+          <li><a onclick="app.scrollToSection('courses-scroll')">Piano & Keyboard</a></li>
+          <li><a onclick="app.scrollToSection('courses-scroll')">Guitar Acoustic & Bass</a></li>
+          <li><a onclick="app.scrollToSection('courses-scroll')">Violine Classical</a></li>
+          <li><a onclick="app.scrollToSection('courses-scroll')">Drooms & Percussion</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Ahantu Tukorera</h4>
+        <ul>
+          <li><span style="color: var(--text-secondary)">Intara: Uburasirazuba</span></li>
+          <li><span style="color: var(--text-secondary)">Akarere: Kayonza</span></li>
+          <li><span style="color: var(--text-secondary)">Umurenge: Mukarange</span></li>
+          <li><span style="color: var(--text-secondary)">Campus: Kayonza Town</span></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Ubwunge / Contact</h4>
+        <ul>
+          <li>
+            <a href="https://wa.me/25079088917?text=Hello%20DeeplySky%20Music%20Academy!%20I%20am%20interested%20in%20your%20music%20lessons." target="_blank" style="display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #25D366;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+25079088917</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:deepskymusicacademy@gmail.com" style="display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--sky-blue);"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span style="font-size: 0.8rem; word-break: break-all;">deepskymusicacademy@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@deepskymusicacademy" target="_blank" style="display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #FF0000;"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+              <span>deepskymusicacademy</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DEEPLYSKY Music Academy. All Rights Reserved. Version 5.0.1. Designed by Antigravity.</p>
+      <p>Harmonizing Minds with <span>❤</span> in Kayonza</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING AI ASSISTANT CHATBOT -->
+  <div id="ai-chatbot-bubble" onclick="app.toggleChatbot()">
+    <div class="bubble-glow"></div>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </div>
+
+  <div id="ai-chatbot-window" class="glass-panel">
+    <div class="chatbot-header">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.5rem;">🤖</span>
+        <div>
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: #fff;">DeeplySky AI Assistant</h4>
+          <span style="font-size: 0.7rem; color: #10b981; display: flex; align-items: center; gap: 4px;">
+            <span style="width: 6px; height: 6px; background: #10b981; border-radius: 50%; display: inline-block;"></span> Online Support Agent
+          </span>
+        </div>
+      </div>
+      <button class="close-chat-btn" onclick="app.toggleChatbot()">&times;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-msg-list">
+      <div class="chat-msg system">
+        Hello! I am the DeeplySky AI Assistant. How can I help you today? You can ask me about our courses, tuition fees, physical campus in Kayonza, or general music questions!
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-user-input" placeholder="Type your question..." onkeydown="if(event.key === 'Enter') app.sendChatbotMessage()">
+      <button onclick="app.sendChatbotMessage()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: MOBILE MONEY PULL PAYMENT SIMULATOR -->
+  <div id="momo-payment-modal" class="modal-overlay">
+    <div class="modal-content glass-panel" style="max-width: 420px; padding: 2rem; border-color: var(--border-glow-gold);">
+      <div class="momo-header" style="text-align: center; margin-bottom: 1.5rem;">
+        <div style="width: 60px; height: 60px; border-radius: 50%; background: #FFCC00; color: #000; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 0.75rem; box-shadow: var(--glow-gold);">MoMo</div>
+        <h3 id="momo-checkout-title" style="font-size: 1.25rem; color: #fff;">MTN Mobile Money Push</h3>
+        <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">Securing transaction endpoint...</p>
+      </div>
+
+      <!-- Step 1: Input Phone Number -->
+      <div id="momo-step-input">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="momo-phone-number">Mobile Money Phone Number (Rwandan)</label>
+          <input type="text" id="momo-phone-number" placeholder="e.g. 078XXXXXXX or 079XXXXXXX" required>
+        </div>
+        <div class="payment-details-box" style="padding: 1rem; background: rgba(0,0,0,0.25); margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+            <span>Merchant:</span>
+            <span style="color: var(--sky-blue); font-weight: 700;">DeeplySky Music Academy</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-top: 0.5rem;">
+            <span>Amount to Charge:</span>
+            <span id="momo-checkout-amount" style="color: var(--red-gold); font-weight: 700;">2,500 FRW</span>
+          </div>
+        </div>
+        <button class="nav-btn" onclick="app.initiateMoMoPush()" style="width: 100%;">Authorize Payment</button>
+        <button class="nav-btn secondary" onclick="app.closeMoMoModal()" style="width: 100%; margin-top: 0.75rem;">Cancel</button>
+      </div>
+
+      <!-- Step 2: Waiting for Push Notification -->
+      <div id="momo-step-waiting" style="display: none; text-align: center; padding: 2rem 0;">
+        <div class="momo-spinner" style="width: 40px; height: 40px; border: 4px solid rgba(255, 204, 0, 0.1); border-top-color: #FFCC00; border-radius: 50%; animation: spin 1s infinite linear; margin: 0 auto 1.5rem;"></div>
+        <h4 style="color: #fff; font-size: 1.1rem; margin-bottom: 0.5rem;">USSD Push Notification Sent</h4>
+        <p style="color: var(--text-secondary); font-size: 0.85rem;">We have sent a mobile money push transaction request to <strong id="momo-target-phone">078...</strong>.</p>
+        <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem;">Please check your phone lockscreen for the prompt or enter your details in the simulation panel below.</p>
+      </div>
+
+      <!-- Step 3: USSD Overlay / Simulating Phone Input -->
+      <div id="momo-step-ussd" style="display: none; background: #1a1a24; border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255, 204, 0, 0.3); text-align: left;">
+        <div style="background: #2a2a36; padding: 0.75rem 1rem; border-radius: 8px; font-family: monospace; font-size: 0.9rem; color: #fff; margin-bottom: 1.25rem; border-left: 3px solid #FFCC00;">
+          MTN MoMo:<br>
+          Do you want to pay <span id="momo-prompt-amount">2,500</span> FRW to DEEPLYSKY Music Academy?<br>
+          Enter Mobile Money PIN (5 digits):
+        </div>
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="momo-ussd-pin" maxlength="5" placeholder="•••••" style="text-align: center; font-size: 1.5rem; letter-spacing: 0.5rem; background: #0c1020; width: 100%; padding-right: 3rem;" required>
+            <button type="button" class="eye-toggle-btn" onclick="app.togglePassword('momo-ussd-pin', this)" title="Show / Hide PIN" aria-label="Toggle PIN visibility">
+              <svg class="eye-icon eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-icon eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nav-btn" onclick="app.submitMoMoPIN()" style="width: 100%; background: #FFCC00; color: #000;">Confirm Transaction</button>
+      </div>
+
+      <!-- Step 4: Success confirmation -->
+      <div id="momo-step-success" style="display: none; text-align: center; padding: 1.5rem 0;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+        <h4 style="color: #10b981; font-size: 1.25rem; margin-bottom: 0.5rem;">Transaction Complete</h4>
+        <p style="color: var(--text-secondary); font-size: 0.85rem;">Tuition fee cleared. Transaction reference log saved in database system.</p>
+        <button class="nav-btn" onclick="app.closeMoMoModal()" style="width: 100%; margin-top: 1.5rem;">Continue to Workspace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DIPLOMA CERTIFICATE VIEW -->
+  <div id="certificate-view-modal" class="modal-overlay" onclick="app.closeModalOnOutsideClick(event, 'certificate-view-modal')">
+    <div class="modal-content glass-panel" style="max-width: 800px; padding: 1.5rem;">
+      <button class="close-modal-btn" onclick="app.closeModal('certificate-view-modal')">&times;</button>
+      <div id="certificate-canvas-container" style="background: #fff; padding: 2.5rem; border-radius: 12px; color: #060913; box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow-x: auto;">
+        <!-- SVG Certificate Template will be rendered here dynamically -->
+      </div>
+      <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+        <button class="nav-btn secondary" style="width: auto; padding: 0.6rem 1.5rem;" onclick="app.closeModal('certificate-view-modal')">Close</button>
+        <button class="nav-btn" style="width: auto; padding: 0.6rem 1.5rem;" onclick="app.printCertificate()">Print Diploma (PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SYSTEM TOAST/NOTIFICATIONS (SIMULATED SMS / EMAILS) -->
+  <div id="toast-notifications-container"></div>
+
+  <!-- Firebase SDK (compat v9 — loads as global `firebase`) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
